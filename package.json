@@ -1,0 +1,46 @@
+{
+  "name": "dsh-local-qwen4",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Runs a locally deployed Qwen4 llama.cpp server (llama-server.exe) from Settings, adds a toggle in the model menu, and exposes the model to DeepSeek Harness as the local-qwen4 provider. Windows only; paths and model files are configured by the user.",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "llama.cpp",
+    "local-llm",
+    "qwen4"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check src/adapter.js && node --check src/server.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}

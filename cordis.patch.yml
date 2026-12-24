@@ -1,0 +1,11 @@
+# Local Qwen4 bundle: mounts the Host half that manages llama-server and
+# registers the local-qwen4 LLM provider route. The browser half is declared
+# in package.json (dsh.client) and bound to this row.
+#
+# This row ships with generic defaults and no machine-specific paths. Set the
+# actual paths in your profile's cordis.patch.yml by adding an override entry
+# for id `local-qwen4` (see README, Configuration).
+- insert:
+    - id: local-qwen4
+      name: dsh-local-qwen4
+      config: {}
