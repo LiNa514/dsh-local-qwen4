@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Local Qwen4",
+    "description": "Starts and stops a locally deployed Qwen4 llama.cpp server (Windows only; you supply llama-server.exe and GGUF model paths) from Settings → Local Qwen4, and adds it to the composer model selector as the local-qwen4 provider. The model menu also has a Local Qwen4 service switch. When autoStart is on, sending a message to the model also starts the server if it is not running. The plugin only talks to the llama-server at the configured host/port (default 127.0.0.1) and never sends prompts to any other address."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "本地 Qwen4",
+    "description": "在「设置 → 本地 Qwen4」中启动或停止本机部署的 Qwen4 llama.cpp 服务（仅 Windows，需自行配置 llama-server.exe 与 GGUF 模型路径），并将其注册为 local-qwen4 模型提供方，出现在输入框右下角的模型选择器中。模型菜单中还提供「本地 Qwen4 服务」开关。开启 autoStart 时，向该模型发送消息也会自动启动未运行的服务。插件只访问配置的 host/port（默认 127.0.0.1）上的 llama-server，不会把提示发送到其他地址。"
+  }
+}
