@@ -19,7 +19,7 @@ model inside DSH.
 1. 安装插件（见下文「安装」），把 `llama-server.exe` 与 GGUF 模型文件准备好。
 2. 在 profile 的 `cordis.patch.yml` 里给 `local-qwen4` 行补上本机路径（见「Configuration」）。
 3. 打开「设置 → 本地 Qwen4」，点击「启动」，状态变为「运行中」即就绪。
-4. 在输入框右下角的模型菜单里选择 **Qwen4-35B-A3B**（带「本地」标记）。
+4. 在输入框右下角的模型菜单里选择 **Qwen4-35B-A3B**（默认显示名，可通过 `modelName` 修改）带「本地」标记的模型。
 5. 用完后在设置页点「停止」，或在模型菜单里把 **「本地 Qwen4 服务」** 开关关掉。
 
 `autoStart` 默认开启：服务未运行时向该模型发送消息会自动启动并重试一次。
@@ -31,39 +31,38 @@ Requirements:
 - DeepSeek Harness **0.3.0-rc.2 or newer within 0.3.x** (`engines.dsh: ^0.3.0-rc.2`;
   tested on 0.3.0-rc.2 only).
 - A **llama.cpp build that ships `llama-server.exe`** for Windows.
-- **pnpm and Git** on the machine that installs the plugin (DSH fetches Git bundles with
-  them).
+- **Git** on the machine that installs from GitHub (`git ls-remote` is used to check the
+  repository before installation). Desktop's DSH launcher supplies its own package
+  manager; a CLI install needs `pnpm` on `PATH` unless your launcher provides it.
 - A GGUF model — see [Model notes](#model-notes).
 - `dsh-local-qwen4` has no bundled dependencies and no build step.
 
 ### From the DSH UI (recommended)
 
-**Plugins → Add plugin → Git repository** (中文界面为「插件 → 添加插件」), then enter your
-repository address:
+**Plugins → Add plugin**（中文界面为「插件 → 添加插件」）, then paste your repository address
+into **Package name or address**（「包名或地址」）:
 
 ```
-https://github.com/<your-account>/<your-repo>
+https://github.com/LiNa514/dsh-local-qwen4
 ```
 
 The DSH plugin manager clones it with Git and installs it into the current profile. The
 repository root is the package root (this directory).
+The repository must be **public** for other people to install it from GitHub.
 
 ### From the command line
 
 ```bash
-dsh plugin add https://github.com/<your-account>/<your-repo>
+dsh plugin --profile <your-profile> add https://github.com/LiNa514/dsh-local-qwen4
 ```
 
-or, if you prefer pnpm directly:
-
-```bash
-pnpm add https://github.com/<your-account>/<your-repo>
-```
+`--profile` is required by the `dsh plugin` command; use your profile name (`desktop`
+for the bundled Desktop profile).
 
 ### From a local checkout (development)
 
 ```bash
-dsh plugin add C:\path\to\dsh-local-qwen4
+dsh plugin --profile <your-profile> add C:\path\to\dsh-local-qwen4
 ```
 
 ## Configuration
@@ -93,7 +92,9 @@ spell out every field you need):
 ```
 
 If a field is left out, the default from the table below applies. `llamaDir` and
-`modelDir` may be absolute paths or relative to `rootDir`.
+`modelDir` may be absolute paths or relative to `rootDir`; an empty `modelDir` uses
+`rootDir` itself. If port `8085` is already in use on your machine, set another free
+`port` in the same config block.
 
 | Field | Default | Meaning |
 |---|---|---|
@@ -115,8 +116,8 @@ If a field is left out, the default from the table below applies. `llamaDir` and
 | `flashAttn` | *(empty)* | `--flash-attn`; omitted when empty. Newer llama.cpp builds only |
 | `jinja` | `true` | Send `--jinja` (needed for tool calling and reasoning templates) |
 | `alias` | `qwen4-35b-a3b` | `--alias` sent to llama-server |
-| `modelId` | `qwen4-35b-a3b` | Model id exposed by the provider |
-| `modelName` | `Qwen4-35B-A3B` | Display name in the model menu |
+| `modelId` | `qwen4-35b-a3b` | Model id exposed by the provider; change it if your model differs |
+| `modelName` | `Qwen4-35B-A3B` | Display name in the model menu; change it to your model's name |
 | `defaultMaxTokens` | `8192` | Output cap materialised when a request omits one |
 | `autoStart` | `true` | Start the server on the first request if it is stopped |
 | `extraArgs` | `[]` | Extra llama-server arguments appended verbatim |
@@ -132,6 +133,9 @@ different flag set: the plugin tries to keep to long-lived flags and omits `--lo
 
 - The plugin does not download or ship models. Use a Qwen4 GGUF that your llama.cpp build
   can load; for split (`-00001-of-0000N.gguf`) models point `modelFile` at the first shard.
+- The default display name `Qwen4-35B-A3B`, provider alias `qwen4-35b-a3b` and model id
+  `qwen4-35b-a3b` are only defaults: set `modelName` (and `alias`/`modelId` if needed) to
+  match the Qwen4 model you actually load.
 - Respect the model's own license and any local rules before using or redistributing it.
 - Model names and settings are only examples; replace them with your files.
 
@@ -167,7 +171,6 @@ different flag set: the plugin tries to keep to long-lived flags and omits `--lo
 - 「停止」只结束插件自己启动的进程；外部启动的 llama-server 会被标记为「外部运行」且不会
   被结束。
 - 模型文件与 `llama.cpp` 需自行准备；请遵守模型与 llama.cpp 各自的许可证。
-- 手动 `/compact` 之前的版本曾因缺少图片计价方法报错，本版本已修复。
 
 ## License
 

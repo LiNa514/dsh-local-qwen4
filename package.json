@@ -4,6 +4,11 @@
   "type": "module",
   "description": "Runs a locally deployed Qwen4 llama.cpp server (llama-server.exe) from Settings, adds a toggle in the model menu, and exposes the model to DeepSeek Harness as the local-qwen4 provider. Windows only; paths and model files are configured by the user.",
   "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LiNa514/dsh-local-qwen4.git"
+  },
+  "homepage": "https://github.com/LiNa514/dsh-local-qwen4",
   "keywords": [
     "dsh",
     "dsh-plugin",
