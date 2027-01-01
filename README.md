@@ -29,9 +29,10 @@ from DSH and exposes it as the `local-qwen4` model provider.
 
 ## Requirements
 
-- DeepSeek Harness **0.3.0-rc.2 or newer within 0.3.x**
-  (`engines.dsh: ^0.3.0-rc.2`; tested on 0.3.0-rc.2 only). The model-menu row uses the
-  `conversation.input.model.options` slot, which exists in 0.3.0-rc.2.
+- DeepSeek Harness **0.4.0-rc.2 or newer within 0.4.x**
+  (`engines.dsh: ^0.4.0-rc.2`; tested on 0.4.0-rc.2 only). The model-menu row uses the
+  `conversation.input.model.options` slot, which exists in 0.4.0-rc.2. Plugin 1.0.0
+  declared 0.3.0-rc.2; 1.0.1 moves to 0.4.0-rc.2.
 - Windows, with a **llama.cpp build that ships `llama-server.exe`**.
 - **Git** on the installing machine: DSH checks and clones GitHub repositories with git.
 - `pnpm` on `PATH` only for command-line installs (the Desktop app supplies its own
@@ -168,8 +169,9 @@ and `--n-cpu-moe` unless you set them.
   the model and hardware. The plugin waits up to about 3 minutes for `/health`; watch the
   status text.
 - **No "Local Qwen4" in Settings, or no switch in the model menu**: confirm the bundle is
-  enabled on the **Plugins** page, and that DSH is 0.3.0-rc.2 or newer; refresh the page
-  after enabling.
+  enabled on the **Plugins** page, and that DSH is 0.4.0-rc.2 or newer within 0.4.x;
+  refresh the page after enabling. If the Plugins page marks the plugin incompatible,
+  update the plugin to 1.0.1 or newer.
 - **Install fails from GitHub**: install Git and make sure the machine can reach GitHub.
   Command-line installs also need `pnpm` on `PATH`. For the Desktop profile, use the
   Plugins page.
